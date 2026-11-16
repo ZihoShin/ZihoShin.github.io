@@ -71,3 +71,10 @@ Bibliography references:
 - https://www.jstage.jst.go.jp/article/elex/14/8/14_14.20170162/_article/-char/en
 - https://www.iit.comillas.edu/publicacion/info_revista/en/457/IEEE_Access
 - https://uefiscdi.gov.ro/resource-861733-JCR.iunie.2024.pdf
+
+### Follow-up content refinement
+
+- Shortened Home research introduction to include high-performance architecture, microarchitecture, reconfigurable-hardware accelerators, RISC-V, and SmartNICs.
+- Added the 2022 IEEE Access paper to Earlier research.
+- Removed visible publication table headers and reduced the two metadata column widths.
+- Verified Home link attributes and exact user-supplied Google Scholar and LinkedIn URLs. NSS Lab resolves to the lab homepage; LinkedIn identity matches Ziho Shin in indexed search. Google Scholar blocks automated profile retrieval, so profile content could not be independently verified.
