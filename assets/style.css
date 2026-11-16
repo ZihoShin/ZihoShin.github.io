@@ -44,3 +44,10 @@
 .zr-site .zb-article-bottom{margin-top:35px;padding-top:20px;border-top:1px solid var(--zr-line)}
 @media(max-width:650px){.zr-site .zb-category-col{width:120px}.zr-site .zb-date-col{width:83px}.zr-site .zb-post-list td{padding-right:10px}}
 @media(max-width:490px){.zr-site .zb-post-list,.zr-site .zb-post-list tbody{display:block}.zr-site .zb-post-list colgroup,.zr-site .zb-post-list thead{display:none}.zr-site .zb-post-list tr{display:grid;grid-template-columns:1fr auto;gap:6px 16px;border-bottom:1px solid var(--zr-line);padding:17px 0}.zr-site .zb-post-list td{border:0;padding:0}.zr-site .zb-post-list td:first-child{grid-column:1/-1}.zr-site .zb-post-list td:last-child{font-size:11px}.zr-site .zb-article h1{font-size:24px}}
+
+/* Publication tier: Dot Label design. */
+.zr-site .zr-tier-label{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font-size:11px;font-weight:500;line-height:1.5;padding:3px 0;color:var(--zr-tier-color)}
+.zr-site .zr-tier-label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--zr-tier-dot);flex-shrink:0}
+.zr-site .zr-tier-top{--zr-tier-color:light-dark(#245aaa,#9cc4ff);--zr-tier-dot:light-dark(#397bdd,#82b1f9)}
+.zr-site .zr-tier-q2{--zr-tier-color:light-dark(#247244,#99d5ad);--zr-tier-dot:light-dark(#39945d,#7cc994)}
+.zr-site .zr-tier-scie{--zr-tier-color:light-dark(#805e00,#f0d276);--zr-tier-dot:light-dark(#d5ad2a,#e4c35a)}
