@@ -11,3 +11,15 @@
 #ziho-blog-design .zr-site .zb-category-content .zr-empty{margin-top:30px;padding-top:22px;border-top:1px solid var(--zr-line)}
 @media(max-width:650px){#ziho-blog-design .zr-site .zb-categories{gap:4px 21px}#ziho-blog-design .zr-site .zb-categories button{min-height:44px}}
 :root{color-scheme:light dark}body{margin:0;background:light-dark(#fff,#181a1d)}a.cursor-interaction{cursor:pointer}.zr-site nav a{display:inline-block}.zr-site a[aria-current=page]{color:var(--zr-ink)}.zr-site .zr-shell,.zr-site{min-height:100svh}.zr-site .zb-categories a{font-size:12px;padding:8px 0}.zr-site .zb-categories a[aria-current=page]{border-bottom-color:var(--zr-ink)}@media(pointer:coarse){.zr-site nav a{min-height:44px;display:inline-flex;align-items:center}}
+
+/* Content review: disabled CV, research hierarchy, publication metadata columns. */
+.zr-site nav .zr-disabled{font:inherit;font-size:12px;padding:7px 0;color:var(--zr-muted);opacity:.45;cursor:default;user-select:none}
+.zr-site .zr-research-project{margin:18px 0 10px;font-size:16px}
+.zr-site .zr-pubs-table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:12px}
+.zr-site .zr-pubs-table .zr-type-col{width:100px}.zr-site .zr-pubs-table .zr-tier-col{width:125px}
+.zr-site .zr-pubs-table th{font-size:11px;color:var(--zr-muted);font-weight:400;padding:0 16px 10px 0;border-bottom:1px solid var(--zr-line)}
+.zr-site .zr-pubs-table td{vertical-align:top;padding:15px 16px 0 0}
+.zr-site .zr-pubs-table td:last-child,.zr-site .zr-pubs-table th:last-child{padding-right:0}
+.zr-site .zr-ranking-year{display:block;color:var(--zr-muted);font-size:10px;margin-top:4px}
+@media(max-width:650px){.zr-site .zr-pubs-table .zr-type-col{width:83px}.zr-site .zr-pubs-table .zr-tier-col{width:99px}.zr-site .zr-pubs-table td,.zr-site .zr-pubs-table th{padding-right:9px}}
+@media(max-width:490px){.zr-site .zr-pubs-table{table-layout:auto}.zr-site .zr-pubs-table colgroup,.zr-site .zr-pubs-table thead{display:none}.zr-site .zr-pubs-table,.zr-site .zr-pubs-table tbody{display:block}.zr-site .zr-pubs-table tr{display:grid;grid-template-columns:auto 1fr;gap:6px 18px}.zr-site .zr-pubs-table td{padding:0;font-size:11px}.zr-site .zr-pubs-table td:nth-child(3){grid-column:1/-1;margin-top:7px}.zr-site .zr-ranking-year{display:inline;margin-left:8px}.zr-site nav .zr-disabled{min-height:44px}}

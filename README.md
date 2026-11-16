@@ -34,7 +34,7 @@ The server binds only to the local computer, not your network interfaces. Use th
 | `/blog/paper-reviews/` | Paper summaries and reviews |
 | `/blog/research-ideas/` | Research interests and early ideas |
 | `/blog/reading-list/` | Source links and personal annotations |
-| `/cv/` | Education and current role |
+| `/cv/` | Existing draft retained; navigation disabled during content review |
 
 Navigation uses real links between separate HTML documents. No client-side router or external scripts are required.
 
@@ -50,7 +50,24 @@ As the number of posts grows, these pages can be migrated to a Markdown-based st
 ## Content still to review
 
 - Complete CV dates and education/employment details.
-- Earlier publications and PRISM paper/download links.
+- PRISM paper/download links.
 - First blog posts.
+- IEICE journal quartile reference year/category, if a quartile is to be displayed.
 
 PRISM publication metadata was checked against https://nss.kaist.ac.kr/publications/ on 2026-11-16.
+
+## Content review — 2026-11-16
+
+- CV navigation is disabled throughout the website.
+- Home links are Google Scholar and LinkedIn. The lab link is on “NSS Lab ↗”.
+- Research uses “RISC-V–based Accelerator Architectures”, with PRISM beneath it; instruction-level details are removed.
+- Publications include exactly HPCA 2027, IEEE Access 2022, and IEICE Electronics Express 2017, with separate Type and Tier / Index columns.
+- HPCA “Top-Tier” is an editorial field classification; journal indexing and JCR quartiles use separate labels.
+- IEEE Access uses SCIE-Q2, with JCR-JIF 2022 shown explicitly. IEICE is labeled SCIE without assigning an unverified publication-year quartile.
+
+Bibliography references:
+- https://nss.kaist.ac.kr/publications/
+- https://doi.org/10.1109/ACCESS.2022.3220660
+- https://www.jstage.jst.go.jp/article/elex/14/8/14_14.20170162/_article/-char/en
+- https://www.iit.comillas.edu/publicacion/info_revista/en/457/IEEE_Access
+- https://uefiscdi.gov.ro/resource-861733-JCR.iunie.2024.pdf
