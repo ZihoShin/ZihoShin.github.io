@@ -41,7 +41,7 @@ Navigation uses real links between separate HTML documents. No client-side route
 ## Editing
 
 Edit the page's `index.html` to change text. Shared presentation is in `assets/style.css`.
-Blog lists include four clearly labeled layout examples. They are not authored or published research posts and have no publication dates.
+Blog lists include four clearly labeled TBD placeholders. They are not authored or published research posts and have no publication dates.
 To add an article, create its body under `content/posts/`, add metadata to `content/blog.json`, and run `python scripts/build_blog.py`. The generator updates all category lists and creates a separate HTML article page.
 Articles can contain Korean or English text, code blocks, figures, and links. Store figures under `assets/` and provide alternative text.
 For saved reading material, include the original source link and your own summary or notes.
@@ -84,9 +84,13 @@ Bibliography references:
 Each Blog category shows a title list. Clicking a title opens an independent article page. Each article links back to All posts and to its category list.
 
 - Real posts use `/blog/posts/<slug>/`.
-- Layout examples use `/blog/examples/<slug>/`, are labeled `[예시]`, and display no invented publication date or author attribution.
+- Layout examples use `/blog/examples/<slug>/`, have the title `TBD`, and display no invented publication date or author attribution.
 - Remove the sample entries from `content/blog.json` and rebuild when real content is ready. Remove the corresponding `blog/examples/` folders before public deployment.
 - The generator is Python 3.9+ standard-library-only. No runtime server, client router, or external scripts are needed for the built website.
 
 A real post entry has `slug`, `title`, `category`, `date` (YYYY-MM-DD), `sample` (false), and `body` (for example, `content/posts/my-first-post.html`). Category must be one of `digital-design`, `paper-reviews`, `research-ideas`, or `reading-list`.
 Real posts are ordered newest first; layout examples follow. The article body is trusted, owner-authored HTML, suitable for headings, paragraphs, code, images and links. This is a read-only personal blog, not a public posting form.
+
+### Blog placeholder refinement
+
+Blog lists have no visible Title/Category/Date header row. All four placeholder post titles and bodies are exactly TBD; category labels, dates, routes, and return navigation are retained.

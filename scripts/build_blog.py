@@ -49,19 +49,19 @@ def generate():
         selected=[post for post in posts if category=='all' or post['category']==category]
         rows=[]
         for post in selected:
-            display_title=('[예시] ' if post.get('sample') else '')+post['title']
+            display_title=post['title']
             day='—' if post.get('sample') else escape(post['date'])
             cat_label,cat_url=CATEGORIES[post['category']]
             rows.append(f'<tr><td><a class="zb-post-title" href="{post_url(post)}">{escape(display_title)}</a></td><td><a href="{cat_url}">{cat_label}</a></td><td>{day}</td></tr>')
         if not rows:rows=['<tr><td colspan="3" class="zb-empty-list">No posts yet.</td></tr>']
-        example_note='<p class="zb-sample-note">[예시] 표시는 화면 확인용 글이며, 실제 작성한 게시글이 아닙니다.</p>' if any(p.get('sample') for p in selected) else ''
+        example_note='<p class="zb-sample-note">TBD는 화면 확인용 자리표시자입니다.</p>' if any(p.get('sample') for p in selected) else ''
         content='<h1>Blog</h1><p class="zr-lead">Digital design, paper reviews, and research ideas.</p>'+category_nav(category)
-        content+=f'<section class="zb-board"><h2>{label}</h2><table class="zb-post-list"><colgroup><col><col class="zb-category-col"><col class="zb-date-col"></colgroup><thead><tr><th scope="col">Title</th><th scope="col">Category</th><th scope="col">Date</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table>'+example_note+'</section>'
+        content+=f'<section class="zb-board"><h2>{label}</h2><table class="zb-post-list"><colgroup><col><col class="zb-category-col"><col class="zb-date-col"></colgroup><tbody>'+''.join(rows)+'</tbody></table>'+example_note+'</section>'
         render_page('Blog' if category=='all' else label,content,url)
     for post in posts:
         label,category_url=CATEGORIES[post['category']]
         sample=post.get('sample',False)
-        display_title=('[예시] ' if sample else '')+post['title']
+        display_title=post['title']
         metadata='화면 구성 예시 · 실제 작성 글 아님' if sample else escape(post['date'])+' · Ziho Shin'
         content='<div class="zb-reading-links"><a href="/blog/">← All posts</a><a href="'+category_url+'">'+label+' 목록</a></div>'+category_nav(post['category'])
         content+='<article class="zb-article" lang="ko"><p class="zb-article-category">'+label+'</p><h1>'+escape(display_title)+'</h1><p class="zb-article-meta">'+metadata+'</p><div class="zb-article-body">'+(ROOT/post['body']).read_text()+'</div></article>'
