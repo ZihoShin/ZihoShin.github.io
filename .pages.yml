@@ -1,0 +1,28 @@
+media:
+  input: content/drafts/images
+  output: /content/drafts/images
+content:
+  - name: drafts
+    label: Blog drafts
+    type: collection
+    path: content/drafts
+    format: json
+    extension: json
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: category
+        label: Category
+        type: select
+        options:
+          values: [Digital Design, Paper Reviews, Research Ideas, Reading List]
+      - name: source
+        label: Source URL
+        type: string
+      - name: body
+        label: Body
+        type: rich-text
+        options:
+          format: html
