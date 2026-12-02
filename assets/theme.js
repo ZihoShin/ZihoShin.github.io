@@ -24,11 +24,11 @@
       options.hidden = true;
       trigger.setAttribute('aria-expanded', 'false');
     }
-    trigger.onclick = () => {
+    trigger.onclick = event => {
       if (!options.hidden) return close();
       options.hidden = false;
       trigger.setAttribute('aria-expanded', 'true');
-      options.querySelector('[aria-pressed="true"]').focus();
+      if (event.detail === 0) options.querySelector('[aria-pressed="true"]').focus();
     };
     buttons.forEach(button => button.onclick = () => {
       theme = button.dataset.mode;
@@ -42,7 +42,7 @@
       trigger.focus();
     });
     document.addEventListener('click', event => { if (!picker.contains(event.target)) close(); });
-    picker.addEventListener('focusout', event => { if (!picker.contains(event.relatedTarget)) close(); });
+    picker.addEventListener('focusout', event => { if (event.relatedTarget && !picker.contains(event.relatedTarget)) close(); });
     picker.addEventListener('keydown', event => {
       if (event.key === 'Escape') { close(); trigger.focus(); }
     });
