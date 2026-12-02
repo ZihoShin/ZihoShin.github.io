@@ -8,15 +8,45 @@
   } catch {}
   root.dataset.theme = theme;
   document.addEventListener('DOMContentLoaded', () => {
-    const select = document.getElementById('theme-choice');
-    select.value = theme;
-    select.parentElement.hidden = false;
-    select.addEventListener('change', () => {
-      root.dataset.theme = select.value;
+    const picker = document.querySelector('.zr-theme');
+    if (!picker) return;
+    const trigger = picker.querySelector('.theme-trigger');
+    const options = picker.querySelector('#theme-options');
+    const buttons = Array.from(options.querySelectorAll('button'));
+    function refresh() {
+      const current = buttons.find(button => button.dataset.mode === theme);
+      trigger.replaceChildren(current.firstElementChild.cloneNode(true));
+      trigger.setAttribute('aria-label', 'Choose theme. Current: ' + current.title);
+      trigger.title = trigger.getAttribute('aria-label');
+      buttons.forEach(button => button.setAttribute('aria-pressed', String(button === current)));
+    }
+    function close() {
+      options.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+    trigger.onclick = () => {
+      if (!options.hidden) return close();
+      options.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      options.querySelector('[aria-pressed="true"]').focus();
+    };
+    buttons.forEach(button => button.onclick = () => {
+      theme = button.dataset.mode;
+      root.dataset.theme = theme;
       try {
-        if (select.value === 'system') localStorage.removeItem(key);
-        else localStorage.setItem(key, select.value);
+        if (theme === 'system') localStorage.removeItem(key);
+        else localStorage.setItem(key, theme);
       } catch {}
+      refresh();
+      close();
+      trigger.focus();
     });
+    document.addEventListener('click', event => { if (!picker.contains(event.target)) close(); });
+    picker.addEventListener('focusout', event => { if (!picker.contains(event.relatedTarget)) close(); });
+    picker.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { close(); trigger.focus(); }
+    });
+    refresh();
+    picker.hidden = false;
   });
 })();
