@@ -55,10 +55,10 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 .zr-site footer { align-items: center; flex-wrap: wrap; }
-.zr-footer-tools { display: flex; align-items: center; gap: 2px; max-width: 100%; margin-left: auto; }
+.zr-site header nav { align-items: center; }
 .zr-theme { position: relative; flex: none; }
 .zr-site .zr-theme button { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; color: var(--zr-muted); cursor: pointer; }
-.zr-theme #theme-options { position: absolute; bottom: 100%; right: 0; display: flex; padding: 3px; border: 1px solid var(--zr-line); border-radius: 8px; background: var(--zr-bg); }
+.zr-theme #theme-options { position: absolute; top: 100%; right: 0; z-index: 2; display: flex; padding: 3px; border: 1px solid var(--zr-line); border-radius: 8px; background: var(--zr-bg); }
 .zr-theme #theme-options[hidden] { display: none; }
 .zr-site .zr-theme button:hover, .zr-site .zr-theme button[aria-pressed="true"] { background: var(--zr-line); color: var(--zr-ink); }
 
