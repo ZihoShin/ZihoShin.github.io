@@ -51,3 +51,8 @@
 .zr-site .zr-tier-top{--zr-tier-color:light-dark(#245aaa,#9cc4ff);--zr-tier-dot:light-dark(#397bdd,#82b1f9)}
 .zr-site .zr-tier-q2{--zr-tier-color:light-dark(#247244,#99d5ad);--zr-tier-dot:light-dark(#39945d,#7cc994)}
 .zr-site .zr-tier-scie{--zr-tier-color:light-dark(#805e00,#f0d276);--zr-tier-dot:light-dark(#d5ad2a,#e4c35a)}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+.zr-site footer { align-items: center; flex-wrap: wrap; }
+.zr-site .zr-theme select { font: inherit; font-size: 12px; background: var(--zr-bg); color: var(--zr-ink); border: 1px solid var(--zr-line); border-radius: 4px; padding: 4px; margin-left: 4px; }
